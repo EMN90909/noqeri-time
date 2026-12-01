@@ -19,3 +19,9 @@ export function timeCompare(a: Duration, b: Duration): int {
     if a.nanos > b.nanos { return 1 }
     return 0
 }
+
+export function epochDurationValid(seconds: i64, nanos: i64): bool { return timeDurationValid(seconds, nanos) }
+export function epochMillis(seconds: i64, nanos: i64): i64 { return timeMillis(seconds, nanos) }
+export function epochNanos(seconds: i64, nanos: i64): i64 { return timeNanos(seconds, nanos) }
+export function epochIsBefore(a: Duration, b: Duration): bool { return timeCompare(a, b) < 0 }
+export function epochIsAfter(a: Duration, b: Duration): bool { return timeCompare(a, b) > 0 }

@@ -1,4 +1,4 @@
-# Epoch
+# noqeri-time
 
 Canonical Noqeri ecosystem package for **Time and timestamps**.
 

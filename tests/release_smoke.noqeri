@@ -11,4 +11,14 @@ require(timeNanos(2 as i64, 7 as i64) == 2000000007 as i64)
 require(timeNanos(9223372037 as i64, 0 as i64) == -1 as i64)
 require(timeNanos(-9223372037 as i64, 145224192 as i64) == (-9223372036854775807 as i64 - 1 as i64))
 require(timeMillis(9223372036854776 as i64, 0 as i64) == -1 as i64)
+let a: Duration
+let b: Duration
+a.seconds = -1 as i64 a.nanos = 900000000 as i64
+b.seconds = 0 as i64 b.nanos = 0 as i64
+require(timeCompare(a, b) == -1)
+require(epochIsBefore(a, b))
+require(epochIsAfter(b, a))
+require(timeCompare(a, a) == 0)
+b.seconds = -1 as i64 b.nanos = 800000000 as i64
+require(timeCompare(a, b) == 1)
 print("noqeri-time package tests: OK")

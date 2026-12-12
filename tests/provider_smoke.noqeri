@@ -1,0 +1,10 @@
+import "../src/provider.noqeri"
+function require(ok: bool): void { if !ok { print("NOQERI_TEST_FAILURE") } }
+let offset: i64 = 0 as i64
+require(timeZoneOffset("Africa/Nairobi", 1735689600000 as i64, &offset) && offset == 10800 as i64)
+require(timeZoneOffset("America/New_York", 1735689600000 as i64, &offset) && offset == -18000 as i64)
+require(timeZoneOffset("America/New_York", 1751328000000 as i64, &offset) && offset == -14400 as i64)
+require(!timeZoneOffset("Invalid/Zone", 0 as i64, &offset))
+require(!timeSleepMillis(-1 as i64))
+require(timeSleepMillis(1 as i64))
+print("provider tests: OK")

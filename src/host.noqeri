@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 module noqeri.std_time.host
 
-extern function clockMillis(): i64
+// clockMillis is a compiler builtin; no redeclaration is required.
 extern function nq_compute_monotonic_ns(): i64
 
 // Wall clock is Unix epoch milliseconds; monotonic time is for elapsed intervals.

@@ -4,13 +4,41 @@ module noqeri.std_time
 record Duration { seconds: i64 nanos: i64 }
 
 export function timeDurationValid(seconds: i64, nanos: i64): bool { return nanos >= 0 && nanos < 1000000000 as i64 }
+// Checked conversion distinguishes a legitimate -1 timestamp from overflow.
+function timeScaleChecked(seconds: i64, fraction: i64, scale: i64, output: *i64): bool {
+    if output == null { return false }
+    let hi: i64 = 9223372036854775807 as i64
+    let lo: i64 = -9223372036854775807 as i64 - 1 as i64
+    if seconds > hi / scale || seconds < lo / scale - 1 as i64 { return false }
+    if seconds < 0 as i64 {
+        let base: i64 = (seconds + 1 as i64) * scale
+        let delta: i64 = fraction - scale
+        if base < lo - delta { return false }
+        output[0 as usize] = base + delta
+        return true
+    }
+    let base: i64 = seconds * scale
+    if base > hi - fraction { return false }
+    output[0 as usize] = base + fraction
+    return true
+}
+export function timeMillisChecked(seconds: i64, nanos: i64, output: *i64): bool {
+    if !timeDurationValid(seconds, nanos) { return false }
+    return timeScaleChecked(seconds, nanos / 1000000 as i64, 1000 as i64, output)
+}
+export function timeNanosChecked(seconds: i64, nanos: i64, output: *i64): bool {
+    if !timeDurationValid(seconds, nanos) { return false }
+    return timeScaleChecked(seconds, nanos, 1000000000 as i64, output)
+}
 export function timeMillis(seconds: i64, nanos: i64): i64 {
-    if !timeDurationValid(seconds, nanos) { return -1 }
-    return seconds * 1000 as i64 + nanos / 1000000 as i64
+    let result: i64 = 0 as i64
+    if !timeMillisChecked(seconds, nanos, &result) { return -1 as i64 }
+    return result
 }
 export function timeNanos(seconds: i64, nanos: i64): i64 {
-    if !timeDurationValid(seconds, nanos) { return -1 }
-    return seconds * 1000000000 as i64 + nanos
+    let result: i64 = 0 as i64
+    if !timeNanosChecked(seconds, nanos, &result) { return -1 as i64 }
+    return result
 }
 export function timeCompare(a: Duration, b: Duration): int {
     if a.seconds < b.seconds { return -1 }

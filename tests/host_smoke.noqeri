@@ -1,0 +1,13 @@
+// SPDX-License-Identifier: Apache-2.0
+import "../src/host.noqeri"
+function require(ok: bool): void { if !ok { print("NOQERI_TEST_FAILURE") } }
+let wall: i64 = timeWallMillis()
+let start: i64 = timeMonotonicNanos()
+let finish: i64 = timeMonotonicNanos()
+require(wall > 0 as i64)
+require(start >= 0 as i64 && finish >= start)
+let elapsed: i64 = 0 as i64
+require(timeElapsedChecked(start, finish, &elapsed))
+require(elapsed == finish - start)
+require(!timeElapsedChecked(2 as i64, 1 as i64, &elapsed))
+print("host tests: OK")

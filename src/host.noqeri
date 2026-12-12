@@ -1,0 +1,14 @@
+// SPDX-License-Identifier: Apache-2.0
+module noqeri.std_time.host
+
+extern function clockMillis(): i64
+extern function nq_compute_monotonic_ns(): i64
+
+// Wall clock is Unix epoch milliseconds; monotonic time is for elapsed intervals.
+export function timeWallMillis(): i64 { return clockMillis() }
+export function timeMonotonicNanos(): i64 { return nq_compute_monotonic_ns() }
+export function timeElapsedChecked(start: i64, finish: i64, out: *i64): bool {
+    if out == null || start < 0 as i64 || finish < start { return false }
+    out[0 as usize] = finish - start
+    return true
+}

@@ -1,0 +1,8 @@
+// SPDX-License-Identifier: Apache-2.0
+module noqeri.std_time.provider
+@abi("C") extern function nq_zone_offset(zone: string, epochMillis: i64, outSeconds: *i64): i32
+@abi("C") extern function nq_sleep_millis(milliseconds: i64): i32
+// IANA timezone database lookup at an unambiguous Unix instant; returns offset in seconds.
+export function timeZoneOffset(zone: string, epochMillis: i64, outSeconds: *i64): bool { return nq_zone_offset(zone, epochMillis, outSeconds) == 0 as i32 }
+// Blocking sleep (not an async runtime timer).
+export function timeSleepMillis(milliseconds: i64): bool { return nq_sleep_millis(milliseconds) == 0 as i32 }

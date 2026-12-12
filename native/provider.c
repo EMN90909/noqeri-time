@@ -4,7 +4,12 @@
 #include <unicode/ustring.h>
 #include <stdint.h>
 #include <stddef.h>
+#if defined(_WIN32)
+#define WIN32_LEAN_AND_MEAN
+#include <windows.h>
+#else
 #include <time.h>
+#endif
 #include <errno.h>
 #include <string.h>
 
@@ -28,7 +33,11 @@ int32_t nq_zone_offset(const char *zone,int64_t epoch_ms,void *out){
 }
 int32_t nq_sleep_millis(int64_t ms){
     if(ms<0||ms>86400000)return -1;
+    #if defined(_WIN32)
+    Sleep((DWORD)ms);
+    #else
     struct timespec delay={(time_t)(ms/1000),(long)(ms%1000)*1000000};
     while(nanosleep(&delay,&delay)!=0){if(errno!=EINTR)return -2;}
+    #endif
     return 0;
 }
